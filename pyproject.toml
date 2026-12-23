@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sidp"
+version = "1.4.0"
+description = "DFT-informed Stochastically Induced Defect Percolation (SIDP) model for OTS selector-only memory"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Dongmin Kim" }]
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5", "pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://github.com/dongmin0205/SIDP_Multiscale_SOM_simulator"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "nbformat", "nbclient", "ipykernel", "pandas", "jupyterlab"]
+
+[project.scripts]
+sidp = "sidp.cli:main"
+sidp-sweep = "sidp.sweep:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

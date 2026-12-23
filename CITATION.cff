@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the papers below."
+title: "SIDP multiscale SOM simulator"
+license: PolyForm-Noncommercial-1.0.0
+authors:
+  - family-names: Kim
+    given-names: Dongmin
+preferred-citation:
+  type: article
+  title: "DFT-Informed Multiscale Modeling of Switching Mechanisms and Design Strategies for Selector-Only Memory Devices"
+  authors:
+    - family-names: Kim
+      given-names: Dongmin
+    - family-names: Seo
+      given-names: Yoori
+    - family-names: Kwon
+      given-names: Ohhyuk
+    - family-names: Park
+      given-names: Yubin
+    - family-names: Lee
+      given-names: Taehoon
+    - family-names: Hwang
+      given-names: Hyunsang
+  journal: "IEEE Transactions on Electron Devices"
+  volume: 73
+  issue: 5
+  start: 3124
+  end: 3131
+  year: 2026
+  doi: 10.1109/TED.2026.3679850
+references:
+  - type: conference-paper
+    title: "Revealing Switching Mechanisms and Design Strategies for Selector-Only Memory Devices through Integrated DFT-Stochastic Modeling"
+    authors:
+      - family-names: Kim
+        given-names: Dongmin
+      - family-names: Seo
+        given-names: Yoori
+      - family-names: Kwon
+        given-names: Ohhyuk
+      - family-names: Park
+        given-names: Yubin
+      - family-names: Lee
+        given-names: Tae Hoon
+      - family-names: Hwang
+        given-names: Hyunsang
+    collection-title: "2025 IEEE International Electron Devices Meeting (IEDM)"
+    start: 1
+    end: 4
+    year: 2025
+    doi: 10.1109/IEDM50572.2025.11353566

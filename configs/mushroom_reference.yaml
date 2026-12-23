@@ -1,0 +1,13 @@
+# Mushroom-cell reference (mode B, Eq. 4 everywhere), adopted 2026-12-22. Sweep-style overrides for
+# sidp.sweep.make_config / composition_config (also sidp.compositions.reference_config(In, "mushroom")).
+# The package defaults are the pillar reference.
+# R_interface_TeTe 0.2 -> 0.25 and retention_E0 0.45 -> 0.3 eV after the R_int / E0 follow-up (2026-12-22).
+device.width_cells: 500
+device.be_width_cells: 100
+quench.normalize: true
+quench.R_interface_TeTe: 0.25
+quench.sigma_interface_nm: 8.0
+quench.R_bulk_TeTe: 0.1
+quench.sigma_bulk_nm: 3.0
+memory.screening_length_nm: 6.0
+comp.retention_E0_eV: 0.3
