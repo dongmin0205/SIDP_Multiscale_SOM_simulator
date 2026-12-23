@@ -1,6 +1,6 @@
 # SIDP model: results, inputs and limits in detail
 
-Version 1.4.0. The one-page summary is [`OVERVIEW.md`](OVERVIEW.md); the equations are in [`MODEL.md`](MODEL.md).
+Version 1.5.0. The one-page summary is [`OVERVIEW.md`](OVERVIEW.md); the equations are in [`MODEL.md`](MODEL.md).
 Measured values are our own data. Figure numbers refer to the IEDM 2025 and TED 2026 papers (see the README).
 
 ## 1. What is calibrated and what is predicted
@@ -10,7 +10,7 @@ Measured values are our own data. Figure numbers refer to the IEDM 2025 and TED 
 | MW vs In content, peak at 11 % In | calibrated at 100 nm |
 | Vth,SET vs In content | calibrated (Te-14.7 %); saturates at 21-26 % (section 5) |
 | C2C sigma/mu vs In content; RESET more variable than SET | order and magnitude calibrated; RESET > SET follows from the model |
-| multilayer MW vs interface Te-Te share; 10 nm device | pillar: one of the criteria used to choose the reference point; SET/RESET split predicted |
+| multilayer MW vs interface Te-Te share; 10 nm device | pillar: the MW at 70 % and the 10 nm MW and RWM were used to choose the reference point (R_int 0.9); the SET/RESET split is predicted |
 | C2C vs bottom-electrode size | not fitted (used only to choose the quench rule, section 3) |
 
 ## 2. Results
@@ -19,15 +19,16 @@ Measured values are our own data. Figure numbers refer to the IEDM 2025 and TED 
 
 | In % | Te | 6.3 | 11 | 14.7 | 21 | 26 |
 |---|---|---|---|---|---|---|
-| Vth,SET (V) | 1.78 | 1.99 | 2.26 | 2.44 | 2.47 | 2.51 |
+| Vth,SET (V) | 1.77 | 1.98 | 2.26 | 2.43 | 2.48 | 2.51 |
 | Vth,SET measured (V) | 1.75 | 2.05 | 2.25 | 2.5 | 2.85 | 3.1 |
-| MW (V) | 0.56 | 0.58 | 0.77 | 0.68 | 0.31 | 0.13 |
+| MW (V) | 0.60 | 0.65 | 0.81 | 0.74 | 0.33 | 0.14 |
 | MW measured (V) | - | 0.60 | 0.82 | 0.59 | 0.09 | -0.19 |
-| SET sigma/mu (%) | 11.1 | 8.6 | 5.8 | 4.3 | 2.2 | 0.7 |
+| SET sigma/mu (%) | 11.2 | 8.4 | 5.9 | 4.3 | 2.0 | 1.1 |
 | SET sigma/mu measured (%) | 18.5 | 13 | - | 4.3 | 3.0 | 3.4 |
-| C2C sigma SET / RESET (mV) | 198 / 306 | 171 / 274 | 131 / 242 | 104 / 195 | 55 / 100 | 19 / 59 |
-| D2D sigma of mean Vth,SET (mV) | 21 | 48 | 52 | 39 | 32 | 35 |
-| RWM per device (V) | -0.90 | -0.76 | -0.63 | -0.49 | -0.27 | -0.19 |
+| C2C sigma SET / RESET (mV) | 198 / 323 | 167 / 274 | 134 / 265 | 103 / 201 | 49 / 105 | 26 / 63 |
+| D2D sigma of mean Vth,SET (mV) | 19 | 36 | 42 | 35 | 23 | 35 |
+| RWM, mean over devices (V) | -0.61 | -0.40 | -0.11 | +0.03 | -0.03 | -0.05 |
+| RWM, all reads pooled (V) | -0.91 | -0.68 | -0.67 | -0.37 | -0.28 | -0.20 |
 | RWM measured (V) | - | -0.58 | +0.23 | +0.04 | -0.57 | -0.42 |
 
 Measured: Vth,SET TED Figs. 7 and 9(b); MW and RWM TED Fig. 11 (RWM at 11 %: +0.23 V); sigma/mu IEDM 2025 Fig. 14(a).
@@ -50,21 +51,23 @@ under re-runs; at 11 % Vth and MW hold and a positive RWM is partly luck. See [`
 
 | case | model | TED |
 |---|---|---|
-| multilayer 100 nm, interface Te-Te 20 % (single layer): MW | 0.04 V | 0.05 V (Fig. 13b) |
-| multilayer 100 nm, interface 70 % / bulk 20 %: MW | 1.24 V | 1.3 V (Fig. 13b) |
-| same: Vth,SET / Vth,RESET | 2.52 / 3.76 V | 2.0 / 3.35 V |
-| 10 nm, interface 80 % / bulk 20 %: Vth,SET (sigma) | 2.70 V (16 mV per device) | 2.44 V (93 mV) (Fig. 14b) |
-| same: Vth,RESET (sigma) | 6.55 V (555 mV per device) | 6.78 V (432 mV) |
-| same: MW / RWM | 3.86 / 2.10 V | 4.34 / 2.83 V |
-| activated defects at SET (all bond types) at 10 / 50 / 100 / 500 / 1000 nm | 0.19 / 0.66 / 1.18 / 4.35 / 6.83 k | 0.15 / 0.6 / 0.75 / 1.1 / 3.7 k (Fig. 10c) |
+| multilayer 100 nm, interface Te-Te 20 % (single layer): MW | 0.05 V | 0.05 V (Fig. 13b) |
+| multilayer 100 nm, interface 70 % / bulk 20 %: MW | 1.30 V | 1.3 V (Fig. 13b) |
+| same: Vth,SET / Vth,RESET | 2.52 / 3.82 V | 2.0 / 3.35 V |
+| 10 nm, interface 80 % / bulk 20 %: Vth,SET (sigma) | 2.71 V (18 mV per device) | 2.44 V (93 mV) (Fig. 14b) |
+| same: Vth,RESET (sigma) | 7.05 V (482 mV per device) | 6.78 V (432 mV) |
+| same: MW / RWM (used to choose R_int) | 4.37 / 2.79 V | 4.34 / 2.83 V |
+| activated defects at SET (all bond types) at 10 / 50 / 100 / 500 / 1000 nm | 0.18 / 0.68 / 1.22 / 4.08 / 7.12 k | 0.15 / 0.6 / 0.75 / 1.1 / 3.7 k (Fig. 10c) |
 
 * The MW grows with the interface Te-Te share and as the device shrinks, as in the paper.
 * The paper's MW increase comes from Vth,SET falling; in the model Vth,SET stays near 2.5 V and Vth,RESET rises instead.
   Giving each layer the DFT bond strengths of its own Te-Te share (`compositions.tri_layer_dft`) does not change this
   (+0.04 V), so it is an option, off by default.
-* A larger interface quench, R_int 1.0, brings the 10 nm MW / RWM to 4.6 / 3.3 V and leaves the composition MW within
-  the noise (4 devices x 300 cycles, paired seeds; R_int 0.8 in the same runs: 3.6 / 2.0 V). It is a candidate for the
-  next calibration step.
+* The interface quench ratio R_int was chosen among 0.8, 0.9 and 1.0 (32 devices each, paired seeds) by the distance to
+  the paper's MW at 70 % and the 10 nm MW and RWM. 0.9 is closest (10 nm MW / RWM: 3.86 / 2.10 V at 0.8, 4.65 / 3.21 V
+  at 1.0). The agreement at 10 nm is therefore a calibration. The composition results do not change within the noise.
+* At 10 nm, Vth,SET and Vth,RESET are both about 0.27 V higher than in the paper; the MW matches because the two shifts
+  cancel. The RWM shrinks by about 0.2 V each time the number of cycles doubles (270 here, 500 in the paper).
 * The mushroom cell behaves like the pillar at a 100 nm contact (smaller MW, 0.94 V at 70 %). At a 10 nm contact its
   Vth,SET rises to about 4.3 V and the read window closes (RWM -0.35 V).
 
@@ -75,7 +78,7 @@ area. Without quenched seeds the C2C falls with the contact, so the size trend i
 
 * Mushroom reference, 100 to 500 nm contact (48 devices): SET C2C sigma x1.18 (Te), x1.34 (6.3 %), x1.14 (11 %),
   x1.04 (14.7 %).
-* Pillar reference, 30 to 500 nm: only 11 % grows (x1.19); Te, 6.3 and 14.7 % stay flat or fall slightly.
+* Pillar reference, 30 to 500 nm: only 11 % grows (x1.17); Te, 6.3 and 14.7 % stay flat or fall slightly.
 
 How this was used: two quench rules scored equally at 100 nm; only the published Eq. 4 gives a C2C that grows with the
 contact, as measured (TED Fig. 10a). The trend chose the rule; no parameter value was fitted to it. In 2D, 100 to 500 nm is
@@ -105,13 +108,14 @@ parameters are common to all compositions: they are calibrated once at a 100 nm 
 |---|---|---|---|
 | gamma | 52 | 52 | local-field enhancement in the TAPF barrier lowering; sets the absolute Vth |
 | neighbour coupling | 0.3 eV, range 2 cells | same | barrier lowering by active neighbours (cluster growth, TED Eq. 3) |
-| R_interface / R_bulk (Te-Te) | 0.8 / 0.05 | 0.25 / 0.1 | fraction of activated Te-Te defects that stays quenched (TED Eq. 4) |
+| R_interface / R_bulk (Te-Te) | 0.9 / 0.05 | 0.25 / 0.1 | fraction of activated Te-Te defects that stays quenched (TED Eq. 4) |
 | sigma_interface / sigma_bulk | 8 / 3 nm | 8 / 3 nm | width of the quench weight around the conductive path |
 | E0 | 0.3 eV | 0.3 eV | how strongly the DFT charging energy scales R |
 | screening length | 6 nm | 6 nm | reach of the interface charge |
 
 The pillar point was chosen from 48 candidates by the composition score (MW, Vth,SET, sigma/mu, C2C order) and the
-paper's multilayer and 10 nm values; the mushroom point by the composition score of the mushroom cell.
+paper's multilayer and 10 nm values; in v1.5.0, R_int was raised from 0.8 to 0.9 on the 10 nm MW and RWM. The mushroom
+point was chosen by the composition score of the mushroom cell.
 
 ### 4.3 Assumed (to be replaced by DFT or measurement)
 
@@ -133,7 +137,8 @@ electrode-size trend of C2C (used only to choose the quench rule, section 3); mu
 
 * Vth,SET saturates near 2.5 V at 21-26 % In (measured 2.85-3.1 V).
 * Multilayer: the MW grows through a rising Vth,RESET, while in the paper Vth,SET falls.
-* RWM is lower than in the paper and the measurement, and negative for most compositions.
+* RWM is lower than measured at 11 % In and negative or near zero for most compositions.
+* 10 nm device: Vth,SET and Vth,RESET are about 0.27 V higher than in the paper.
 * Variability depends only weakly on the electrode size, and is too small for Te, 6.3 % and 26 % In.
 * MW is too large at 21-26 % In, and the negative MW at 26 % is not reproduced.
 * Pure Te and In 26 % use DFT values of neighbouring compositions, and one permittivity is used for all.

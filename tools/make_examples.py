@@ -109,8 +109,8 @@ md("""**Reading the comparison**
 * Reproduced: V$_{th,SET}$ rises with In up to 14.7 %; MW peaks at 11 % and falls at 21-26 %; SET variability falls
   monotonically from pure Te to In-rich films (Te > 6.3 > 11 > 14.7 > 21 > 26 %).
 * Not reproduced: V$_{th,SET}$ saturates near 2.5 V at 21-26 % (measured 2.85-3.1 V); SET σ/μ of
-  Te and 6.3 % is about two thirds of the measurement; the per-device RWM is negative for most compositions (the measured
-  RWM is positive only at 11 and 14.7 %). The negative MW at 26 % cannot appear, because the model has only negative
+  Te and 6.3 % is about two thirds of the measurement; the per-device RWM is negative or near zero for most compositions
+  (the measured RWM is positive only at 11 and 14.7 %). The negative MW at 26 % cannot appear, because the model has only negative
   quenched charge.""")
 md("""## 3. Run it yourself (small ensemble, about four minutes)
 
@@ -254,7 +254,7 @@ for qty, ax, c in [("mw_V", axs[0], "k"), ("vth_set_V", axs[1], "C0"), ("vth_res
 axs[0].set_ylabel("MW (V)"); axs[1].set_ylabel("V$_{th}$ (V), 100 nm")
 for ax in axs: ax.set_xlabel("interface Te-Te share (%), bulk 20 %"); ax.legend(fontsize=6, frameon=False)
 fig.tight_layout()""")
-md("""* MW rises with the interface Te-Te share as in the paper (70 %: 1.24 V vs 1.3 V in the paper, pillar 100 nm).
+md("""* MW rises with the interface Te-Te share as in the paper (70 %: 1.30 V vs 1.3 V in the paper, pillar 100 nm).
 * The paper's MW comes from SET falling (2.9 → 2.0 V); in the model SET stays at 2.5 V and RESET rises instead. Giving
   each layer its own DFT bond strengths (`tri_layer_dft`, notebook 05) does not change this.""")
 md("""## 4. 10 nm multilayer device (TED Fig. 14b)""")
@@ -263,6 +263,10 @@ pd.DataFrame({
     "model (32 devices)": [c10.set_mean, c10.set_sd_per_device, c10.reset_mean, c10.reset_sd_per_device, c10.mw, c10.rwm_per_device_mean],
     "TED Fig. 14(b)": [c10.paper_set_mean, c10.paper_set_sd, c10.paper_reset_mean, c10.paper_reset_sd, c10.paper_mw, c10.paper_rwm],
 }, index=["Vth,SET (V)", "SET σ per device (V)", "Vth,RESET (V)", "RESET σ per device (V)", "MW (V)", "RWM per device (V)"]).round(3)""")
+md("""* MW and RWM agree with the paper (4.37 vs 4.34 V, 2.79 vs 2.83 V). These two values were used to choose the
+  interface quench ratio R_int = 0.9 (v1.5.0), so their agreement is a calibration, not a prediction.
+* V$_{th,SET}$ and V$_{th,RESET}$ are both about 0.27 V higher than in the paper; the RWM shrinks by about 0.2 V each time
+  the number of cycles counted doubles (270 here, 500 in the paper).""")
 md("""## 5. Run it yourself: 10 nm, interface 80 % / bulk 20 %""")
 code("""from sidp import tri_layer
 cfg = reference_config(11.0)

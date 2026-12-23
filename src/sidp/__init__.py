@@ -6,4 +6,4 @@ from .config import (ActivationConfig, BondEnergy, DeviceConfig, Layer, Material
 from .device import SIDPDevice, SwitchEvent
 from .grid import DefectGrid, build_defect_grid
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"

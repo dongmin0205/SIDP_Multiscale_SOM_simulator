@@ -235,7 +235,7 @@ the |ICOHP| means and charging energies of In 21 %. It is not used to define
 | T, ν<sub>0</sub>, Δt | 300 K, 10¹⁵ s⁻¹, 1 ns | standard |
 | γ | 52 | calibration (absolute V<sub>th,SET</sub> vs. composition) |
 | β, R | 0.2, 3 cells | calibration (cluster growth) |
-| R<sub>int</sub>, R<sub>bulk</sub>, σ<sub>int</sub>, σ<sub>bulk</sub> | 0.8, 0.05, 8 nm, 3 nm (pillar, default); 0.25, 0.1, 8 nm, 3 nm (mushroom reference) | calibration (quenching) |
+| R<sub>int</sub>, R<sub>bulk</sub>, σ<sub>int</sub>, σ<sub>bulk</sub> | 0.9, 0.05, 8 nm, 3 nm (pillar, default); 0.25, 0.1, 8 nm, 3 nm (mushroom reference) | calibration (quenching) |
 | retention E<sub>0</sub> | 0.3 eV | calibration; scales R by exp(-(ΔE<sub>e</sub>-ΔE<sub>min</sub>)/E<sub>0</sub>) with the DFT electron-charging energy ΔE<sub>e</sub> |
 | z, λ | 2, 6 nm | Te<sup>2-</sup> charge; screening (calibration of the MW level) |
 | f<sub>c</sub>, Δf, r (Te-Te connectivity) | 0.5, 0.05, 1 cell | f<sub>c</sub> ≈ 2D percolation threshold; calibrated to the MW drop at In 21 % |

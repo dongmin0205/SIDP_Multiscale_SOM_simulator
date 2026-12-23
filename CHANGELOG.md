@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0 (2026-12-23)
+
+Pillar reference: `quench.R_interface_TeTe` 0.8 -> 0.9. Chosen among 0.8, 0.9
+and 1.0 (32 devices each, paired seeds) by the distance to the paper's
+multilayer MW at 70 % and the 10 nm MW and RWM (TED Figs. 13b, 14b).
+* 10 nm, interface 80 %/bulk 20 %: MW 3.86 -> 4.37 V, RWM 2.10 -> 2.79 V
+  (TED Fig. 14b simulation: 4.34, 2.83 V); SET/RESET 2.71/7.05 V
+  (2.44/6.78 V). These values were used to choose R_int.
+* Multilayer 100 nm, interface 70 %: MW 1.30 V (TED Fig. 13b: 1.3 V).
+* Composition results unchanged within the noise (MW 6.3/11/14.7/21 %:
+  0.65/0.81/0.74/0.33 V, 32 devices, new seeds); C2C order kept.
+* Example data, notebooks and docs regenerated.
+
 ## 1.4.0 (2026-12-23)
 
 Pillar reference (chosen by a 9,960-run design study):

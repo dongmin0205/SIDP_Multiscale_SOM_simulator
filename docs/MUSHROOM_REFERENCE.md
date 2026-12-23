@@ -1,6 +1,6 @@
 # Mushroom-cell reference setting
 
-Adopted on 2026-12-22. The package defaults are the pillar cell (v1.4.0); the mushroom setting is
+Adopted on 2026-12-22. The package defaults are the pillar cell (v1.5.0); the mushroom setting is
 `configs/mushroom_reference.yaml`, also `sidp.compositions.reference_config(In, "mushroom")`.
 
 ## Setting (mode B)

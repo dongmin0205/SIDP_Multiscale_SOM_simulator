@@ -38,7 +38,7 @@ quench:
   interface_cells: 3
   normalize: true
   normalize_bulk: null
-  R_interface_TeTe: 0.8
+  R_interface_TeTe: 0.9
   R_bulk_TeTe: 0.05
   rebond_TeTe: true
   rebond_InTe: true

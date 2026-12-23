@@ -1,6 +1,6 @@
 # SIDP model for In-Te selector-only memory: overview
 
-Version 1.4.0. Measured values are our own data. Full results, model inputs and the complete list of limits are in
+Version 1.5.0. Measured values are our own data. Full results, model inputs and the complete list of limits are in
 [`DETAILS.md`](DETAILS.md); the equations are in [`MODEL.md`](MODEL.md).
 
 The model is described in:
@@ -46,13 +46,14 @@ Two reference geometries are provided:
 
 | In % | Te | 6.3 | 11 | 14.7 | 21 | 26 |
 |---|---|---|---|---|---|---|
-| Vth,SET (V) | 1.78 | 1.99 | 2.26 | 2.44 | 2.47 | 2.51 |
+| Vth,SET (V) | 1.77 | 1.98 | 2.26 | 2.43 | 2.48 | 2.51 |
 | Vth,SET measured (V) | 1.75 | 2.05 | 2.25 | 2.5 | 2.85 | 3.1 |
-| MW (V) | 0.56 | 0.58 | 0.77 | 0.68 | 0.31 | 0.13 |
+| MW (V) | 0.60 | 0.65 | 0.81 | 0.74 | 0.33 | 0.14 |
 | MW measured (V) | - | 0.60 | 0.82 | 0.59 | 0.09 | -0.19 |
-| SET sigma/mu (%) | 11.1 | 8.6 | 5.8 | 4.3 | 2.2 | 0.7 |
+| SET sigma/mu (%) | 11.2 | 8.4 | 5.9 | 4.3 | 2.0 | 1.1 |
 | SET sigma/mu measured (%) | 18.5 | 13 | - | 4.3 | 3.0 | 3.4 |
-| RWM per device (V) | -0.90 | -0.76 | -0.63 | -0.49 | -0.27 | -0.19 |
+| RWM, mean over devices (V) | -0.61 | -0.40 | -0.11 | +0.03 | -0.03 | -0.05 |
+| RWM, all reads pooled (V) | -0.91 | -0.68 | -0.67 | -0.37 | -0.28 | -0.20 |
 | RWM measured (V) | - | -0.58 | +0.23 | +0.04 | -0.57 | -0.42 |
 
 Measured: Vth,SET TED Figs. 7 and 9(b); MW and RWM TED Fig. 11 (RWM at 11 %: +0.23 V); sigma/mu IEDM 2025 Fig. 14(a).
@@ -71,7 +72,9 @@ taken from DFT and where it is used: [`DETAILS.md`](DETAILS.md) section 4.
 
 * Vth,SET saturates near 2.5 V at 21-26 % In (measured 2.85-3.1 V).
 * In the multilayer, the MW comes from a rising Vth,RESET; Vth,SET does not fall as in TED Fig. 13(b).
-* The per-device RWM is negative for most compositions.
+* The per-device RWM is negative or near zero for most compositions (measured +0.23 V at 11 %).
+* The 10 nm multilayer device matches the paper's MW and RWM (4.37 / 2.79 V vs 4.34 / 2.83 V) because R_int was chosen
+  on these values; its Vth,SET and Vth,RESET are both about 0.27 V higher.
 * C2C grows with the electrode size only weakly.
 
 The full list is in [`DETAILS.md`](DETAILS.md) section 5.

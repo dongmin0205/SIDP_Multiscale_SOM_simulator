@@ -224,7 +224,7 @@ class QuenchConfig:
     #: of defects activated at switching, i.e. with the electrode area, TED
     #: Fig. 10c) while the interface charge can use ``normalize: false``.
     normalize_bulk: Optional[bool] = None
-    R_interface_TeTe: float = 0.8     #: 0.5 in 1.3, 1.0 before (clipped at P = 1)
+    R_interface_TeTe: float = 0.9     #: 0.8 in 1.4, 0.5 in 1.3, 1.0 before (clipped at P = 1)
     R_bulk_TeTe: float = 0.05
     #: Weak Te-Te bonds that were broken during switching but did not quench
     #: re-form in a new local configuration: their |ICOHP| (hence Ea) is

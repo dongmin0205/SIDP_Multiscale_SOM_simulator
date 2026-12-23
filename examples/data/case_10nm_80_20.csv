@@ -1,2 +1,2 @@
-run,devices,cycles_used,set_mean,set_sd_per_device,set_sd_pooled,paper_set_mean,paper_set_sd,reset_mean,reset_sd_per_device,reset_sd_pooled,paper_reset_mean,paper_reset_sd,mw,mw_pooled,paper_mw,rwm_per_device_mean,rwm_per_device_min,rwm_per_device_max,rwm_pooled,paper_rwm
-pillar,32,270,2.7,0.016,0.0807,2.44,0.093,6.549,0.5548,0.995,6.78,0.432,3.861,3.91,4.34,2.096,0.65,3.27,0.36,2.83
+run,devices,cycles_used,set_mean,set_sd_per_device,set_sd_pooled,paper_set_mean,paper_set_sd,reset_mean,reset_sd_per_device,reset_sd_pooled,paper_reset_mean,paper_reset_sd,mw,mw_pooled,paper_mw,rwm_per_device_mean,rwm_per_device_min,rwm_per_device_max,paper_rwm
+pillar,32,270,2.709,0.0181,0.0888,2.44,0.093,7.052,0.4815,1.0774,6.78,0.432,4.367,4.4,4.34,2.789,1.21,4.76,2.83
