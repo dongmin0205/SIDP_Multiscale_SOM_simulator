@@ -12,6 +12,9 @@ multilayer MW at 70 % and the 10 nm MW and RWM (TED Figs. 13b, 14b).
 * Composition results unchanged within the noise (MW 6.3/11/14.7/21 %:
   0.65/0.81/0.74/0.33 V, 32 devices, new seeds); C2C order kept.
 * Example data, notebooks and docs regenerated.
+* Fix (2026-12-28): `sidp-sweep` runs on Windows (it stopped with "cannot find
+  context for 'fork'") and prints a "still working" line every 30 s while it
+  has nothing else to report. Results are unchanged.
 
 ## 1.4.0 (2026-12-23)
 

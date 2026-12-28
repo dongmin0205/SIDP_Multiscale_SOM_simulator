@@ -389,6 +389,18 @@ def test_sweep_runner_resumes(tmp_path):
     assert [f.stat().st_mtime for f in files] == mtimes
 
 
+def test_sweep_says_it_is_still_working(tmp_path, monkeypatch, caplog):
+    import yaml
+    from sidp import sweep
+    monkeypatch.setattr(sweep, "HEARTBEAT_S", 0.05)
+    spec = tmp_path / "s.yaml"
+    spec.write_text(yaml.safe_dump({"name": "t", "compositions": [11], "devices": 2, "cycles": 10, "warmup": 0}))
+    with caplog.at_level("INFO"):
+        assert sweep.main([str(spec), "--out", str(tmp_path / "o"), "--workers", "1"]) == 0
+    assert "still working: 0/2 done" in caplog.text and "2/2 done" in caplog.text
+    assert len(list((tmp_path / "o" / "runs").rglob("*.json"))) == 2
+
+
 def test_laplace_field_full_contact_is_uniform():
     from sidp.percolation import laplace_field
     e = laplace_field(10, 20, 1e-9, np.ones(20, bool))

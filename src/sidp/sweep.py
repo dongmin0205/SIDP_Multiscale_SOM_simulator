@@ -42,7 +42,7 @@ import logging
 import os
 import sys
 import time
-from multiprocessing import get_context
+from multiprocessing import TimeoutError as PoolTimeout, get_context
 from pathlib import Path
 from typing import Dict, List
 
@@ -57,10 +57,13 @@ TARGETS = {
     "c2c_tolerance": 0.01,              # V, allowed inversion in the C2C order
 }
 
+#: Print a "still working" line when nothing was printed for this many seconds.
+HEARTBEAT_S = 30.0
+
 
 # ---------------------------------------------------------------- spec / jobs
 def load_spec(path: str) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         spec = yaml.safe_load(f)
     spec.setdefault("compositions", [0, 6.3, 11, 14.7, 21])
     spec.setdefault("devices", 8)
@@ -266,10 +269,19 @@ def main(argv=None) -> int:
     for pid in {j[1] for j in jobs}:
         (out / "runs" / pid).mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    t0, last, done, secs = time.time(), time.time(), 0, 0.0
-    ctx = get_context("spawn" if sys.platform == "darwin" else "fork")
+    t0 = last = said = time.time()
+    done, secs = 0, 0.0
+    # "fork" does not exist on Windows and is unsafe on macOS
+    ctx = get_context("fork" if sys.platform.startswith("linux") else "spawn")
     with ctx.Pool(a.workers, maxtasksperchild=200) as pool:
-        for pid, In, seed, s, err in pool.imap_unordered(_run_job, jobs, chunksize=1):
+        results = pool.imap_unordered(_run_job, jobs, chunksize=1)
+        while done < len(jobs):
+            try:
+                pid, In, seed, s, err = results.next(timeout=max(0.0, said + HEARTBEAT_S - time.time()))
+            except PoolTimeout:
+                logging.info("still working: %d/%d done, %.1f min so far", done, len(jobs), (time.time() - t0) / 60)
+                said = time.time()
+                continue
             done += 1
             secs += s
             if err:
@@ -278,6 +290,7 @@ def main(argv=None) -> int:
                 rate = done / (time.time() - t0)
                 logging.info("%d/%d done, %.1f s/job, ETA %.1f h", done, len(jobs), secs / done,
                              (len(jobs) - done) / rate / 3600)
+                said = time.time()
             if time.time() - last > a.aggregate_every:
                 aggregate(spec, out)
                 last = time.time()
